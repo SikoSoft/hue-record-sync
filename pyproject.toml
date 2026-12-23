@@ -1,0 +1,27 @@
+[project]
+name = "hue-record-sync"
+version = "0.1.0"
+description = "Sync Philips Hue lamps to music from a turntable"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=1.26",
+  "sounddevice>=0.4.6",
+  "requests>=2.31",
+  "hue-entertainment-pykit>=0.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+hue-record-sync = "hue_record_sync.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,21 @@
+# Copy to config.toml and adjust.
+
+[audio]
+device = ""            # substring of the input device name, e.g. "USB Audio". Empty = system default.
+samplerate = 44100
+block_size = 1024      # ~23 ms per block at 44.1 kHz
+silence_threshold = 0.003   # RMS below this counts as "needle up / silence"
+silence_seconds = 4.0
+
+[lights]
+fps = 30               # Hue entertainment max is 60; 25-30 is plenty
+max_brightness = 1.0   # 0..1 global cap
+min_brightness = 0.04  # keep a faint glow so lamps never go fully dark while playing
+
+[mapping]
+# How quickly lights react. Higher = snappier. Per-second smoothing rates.
+attack = 30.0
+decay = 4.0
+hue_drift_per_second = 0.01   # slow hue rotation so colors keep evolving
+hue_from_centroid = 0.35      # 0..1, how much the spectral centroid shifts hue
+saturation = 0.9
